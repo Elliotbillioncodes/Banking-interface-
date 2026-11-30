@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GCB redesign: prototype screens (static code)</title>
+<style>
+:root{
+  --pg:#f4f5f3; --surface:#ffffff; --ink:#1c2420; --mut:#56625b; --line:#dde2dd;
+  --slate:#485a64; --orange:#c96f0c; --orange-bg:#fdf1e3; --ok:#1f7a45;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --pg:#14181a; --surface:#1e2427; --ink:#eef2ef; --mut:#a8b3ac; --line:#333c40;
+    --slate:#8fa4b0; --orange:#f0a24a; --orange-bg:#3a2b17; --ok:#5fc489; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --pg:#14181a; --surface:#1e2427; --ink:#eef2ef; --mut:#a8b3ac; --line:#333c40;
+  --slate:#8fa4b0; --orange:#f0a24a; --orange-bg:#3a2b17; --ok:#5fc489; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pg);color:var(--ink);font:16px/1.5 Calibri,"Segoe UI",system-ui,-apple-system,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:26px;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{font:inherit;font-weight:600;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--slate);color:#fff;border-color:var(--slate)}
+@media (prefers-color-scheme: dark){.tabs button[aria-selected="true"]{color:#14181a}}
+.panel[hidden]{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0 0 8px;color:var(--mut)}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--orange-bg);color:var(--orange);margin-bottom:8px}
+.chip.fix{background:var(--line);color:var(--mut)}
+.note{background:var(--orange-bg);border-radius:12px;padding:12px 14px;margin-top:16px;color:var(--ink)}
+.small{font-size:14px;color:var(--mut)}
+.shots{display:flex;flex-wrap:wrap;gap:28px;justify-content:center}
+.shots figure{margin:0;width:300px}
+.shots figcaption{margin-top:10px;font-size:15px}
+.shots figcaption b{display:block}
+.proto{display:flex;flex-wrap:wrap;gap:32px;justify-content:center;align-items:flex-start}
+.side{flex:1 1 300px;max-width:420px}
+.side .btn{display:block;width:100%;text-align:left;font:inherit;padding:11px 14px;margin-bottom:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.side .btn:hover{border-color:var(--slate)}
+.side label{display:flex;gap:10px;align-items:center;margin:10px 0;cursor:pointer}
+.side ol{padding-left:20px;margin:8px 0}
+.side li{margin-bottom:6px}
+
+/* ---------- Phone ---------- */
+.phone{
+  --hd:#4a5963; --acc:#e58a1f; --accd:#b86a0e; --bg:#f4f4f4; --card:#fff; --tx:#1f2a30; --mut:#55636b;
+  --ok:#1f8a4c; --warn:#b7791f; --line:#e3e6e8; --tag:#e58a1f;
+  width:300px;height:620px;border-radius:34px;border:8px solid #20272b;background:var(--bg);color:var(--tx);
+  position:relative;overflow:hidden;font-size:14px;line-height:1.35;flex:none;color-scheme:light;
+}
+.phone *{box-sizing:border-box}
+.screen{display:flex;flex-direction:column;height:100%}
+.body{flex:1;overflow-y:auto;padding:12px}
+.hd{background:var(--hd);color:#fff;padding:14px 14px 14px}
+.hd.slim{padding-bottom:12px}
+.top{display:flex;align-items:center;gap:10px}
+.av{width:38px;height:38px;border-radius:50%;background:#f1c75b;border:2px solid #fff;flex:none}
+.who{flex:1;min-width:0}.who small{display:block;opacity:.85;font-size:11px}.who b{font-size:16px}
+.rowb{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hd .rowb{margin-top:12px}.hd u{font-size:12px}
+.ic{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.hd .ic{color:#fff}
+.card.acct{margin:12px 0 0;padding:12px 14px;text-align:center;border-radius:16px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.phone .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.acct .rowb{font-size:13px}
+.bal{all:unset;display:flex;gap:8px;align-items:center;justify-content:center;margin:10px 0;font-size:16px;font-weight:700;cursor:pointer}
+.two{display:flex;gap:8px}
+.mini{all:unset;flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;cursor:pointer;padding:4px}
+.mini .ic{width:38px;height:38px;border-radius:50%;background:var(--hd);color:var(--acc)}
+.sw{display:flex;align-items:center;gap:10px;margin:14px 0 4px;cursor:pointer}
+.sw .t{flex:1}.sw b{display:block;font-size:14px}.sw small{color:var(--mut);font-size:12px}
+.knob{width:42px;height:24px;border-radius:12px;background:#c5cbd0;position:relative;flex:none}
+.knob::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+h4{margin:14px 0 8px;font-size:15px}
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center}
+.qa button{all:unset;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;cursor:pointer}
+.qa .ic{width:44px;height:44px;border-radius:50%;background:var(--hd);color:var(--acc)}
+.seg{display:flex;background:#dde0e3;border-radius:20px;padding:3px;margin:14px 0 8px}
+.seg span{flex:1;text-align:center;padding:6px;border-radius:16px;font-size:12px;color:var(--mut)}
+.seg .on{background:var(--hd);color:#fff}
+.tx{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.tx small{display:block;color:var(--mut);font-size:12px}
+.ok{color:var(--ok);font-weight:700;font-size:12px}
+.nav{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--line);padding:6px 2px 8px;position:relative;flex:none}
+.nav button{all:unset;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:#8a949a;cursor:pointer;padding-top:2px}
+.nav button.on{color:#111;font-weight:700}
+.nav button.qr{all:unset;position:absolute;left:50%;top:-26px;margin-left:-26px;width:52px;height:52px;border-radius:50%;background:var(--hd);color:var(--acc);display:flex;align-items:center;justify-content:center;cursor:pointer;border:3px solid var(--bg);z-index:2}
+.srch{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #b8c0c5;border-radius:10px;padding:8px 10px;margin-bottom:6px}
+.srch input{all:unset;flex:1;font-size:15px;color:var(--tx)}
+.grp{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#3d4a52;margin:14px 0 6px}
+.lrow{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:6px;cursor:pointer}
+.lrow .ic{width:36px;height:36px;border-radius:50%;background:var(--hd);color:var(--acc)}
+.lrow span{flex:1;min-width:0}.lrow b{display:block;font-size:15px}.lrow small{display:block;font-size:13px;color:#3d4a52}
+.lrow .chev{color:#7a858b}
+.none{color:var(--mut);text-align:center;padding:20px 0}
+.fld{margin-bottom:12px}.fld label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
+.fld input,.fld select{width:100%;font:inherit;font-size:15px;padding:10px;border:1.5px solid #b8c0c5;border-radius:10px;background:#fff;color:var(--tx)}
+.help{font-size:12.5px;color:#3d4a52;margin-top:4px}
+.stick{flex:none;padding:10px 12px 14px;background:#fff;border-top:1px solid var(--line)}
+.sum{display:flex;justify-content:space-between;font-weight:700;margin-bottom:8px}
+.btn-p{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;background:var(--hd);color:#fff;font-weight:700;font-size:15px;padding:12px;border-radius:12px;cursor:pointer}
+.btn-p[disabled],.btn-p.dis{background:#c3c9cd;color:#fff;cursor:not-allowed}
+.btn-s{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;font-weight:700;font-size:15px;padding:11px;border-radius:12px;border:2px solid var(--hd);color:var(--hd);margin-top:8px;cursor:pointer}
+.center{display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 16px 12px}
+.center h3{margin:14px 0 4px;font-size:19px}.center p{margin:0;color:#3d4a52}
+.badge{width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--ok);color:#fff}
+.badge.warn{background:var(--warn)}
+.spin{width:56px;height:56px;border-radius:50%;border:6px solid #d5dadd;border-top-color:var(--hd);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.rcpt{margin:10px 12px}.rcpt .tx{font-size:14px}
+.modal{position:absolute;inset:0;background:rgba(15,20,24,.62);display:flex;align-items:center;justify-content:center;padding:20px;z-index:5}
+.dlg{background:#fff;border-radius:18px;padding:20px 18px;text-align:center;width:100%}
+.dlg h3{margin:8px 0 4px;font-size:19px}.dlg p{margin:0 0 14px;color:#3d4a52}
+.toast{position:absolute;left:14px;right:14px;bottom:78px;background:#20272b;color:#fff;padding:9px 12px;border-radius:10px;font-size:13px;text-align:center;z-index:6}
+.login{background:var(--hd);color:#fff;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.login .logo{width:72px;height:72px;border-radius:18px;background:#f1c75b;color:#20272b;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.login p{opacity:.9;margin:6px 0 20px}
+.login .btn-p{background:var(--acc);color:#1b1b1b}
+.simple .hello{font-size:22px;font-weight:700;margin:4px 0 10px}
+.bigbal{background:#fff;border:3px solid #1f2a30;border-radius:14px;padding:14px;font-size:22px;font-weight:800;text-align:center;margin-bottom:12px}
+.giant{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;min-height:72px;background:#fff;border:3px solid #1f2a30;border-radius:16px;padding:10px 14px;margin-bottom:10px;font-size:21px;font-weight:800;color:#111;cursor:pointer}
+.giant .ic{width:44px;height:44px;border-radius:12px;background:var(--acc);color:#111}
+.link{all:unset;text-decoration:underline;font-size:14px;cursor:pointer}
+.tag{font-style:normal;background:var(--tag);color:#111;font-size:9px;font-weight:800;padding:1px 5px;border-radius:8px;margin-left:6px;vertical-align:middle}
+.newbox{outline:2px dashed var(--tag);outline-offset:2px;border-radius:12px}
+.nomarks .tag{display:none}.nomarks .newbox{outline:none}
+
+/* ---------- Wireframe look ---------- */
+.phone.wf{--hd:#d4d4d4;--acc:#8a8a8a;--bg:#fff;--card:#fff;--tx:#222;--mut:#555;--ok:#bdbdbd;--warn:#bdbdbd;--line:#9a9a9a;--tag:#222;border-color:#555;font-family:"Segoe UI",Calibri,sans-serif;pointer-events:none}
+.wf .hd{color:#222;border-bottom:2px solid #777}
+.wf .hd .ic,.wf .ic{color:inherit}
+.wf svg{display:none}
+.wf .ic{background:#e6e6e6 !important;border:1.5px solid #888;color:#444 !important;border-radius:6px !important;
+  background-image:linear-gradient(to top right,transparent 47%,#9a9a9a 48%,#9a9a9a 52%,transparent 53%),linear-gradient(to top left,transparent 47%,#9a9a9a 48%,#9a9a9a 52%,transparent 53%) !important}
+.wf .av{background:#ddd;border:2px solid #777}
+.wf .nav button .ic{width:22px;height:22px}
+.wf .nav button.qr{background:#ddd;border:2px solid #777;color:#444}
+.wf .card,.wf .lrow,.wf .srch,.wf .fld input,.wf .fld select,.wf .giant,.wf .bigbal,.wf .dlg{border:2px solid #666;box-shadow:none}
+.wf .btn-p,.wf .btn-p.dis{background:#fff;color:#111;border:2px solid #222}
+.wf .btn-p[disabled]{border-style:dashed}
+.wf .btn-s{border-color:#666;color:#333}
+.wf .badge,.wf .spin{background:#d9d9d9;color:#333}.wf .spin{border-color:#bbb;border-top-color:#555;animation:none}
+.wf .seg{background:#e6e6e6}.wf .seg .on{background:#bdbdbd;color:#111}
+.wf .knob{background:#bbb}.wf .stick{border-top:2px solid #777}
+.wf .mini .ic,.wf .qa .ic,.wf .lrow .ic{width:36px;height:36px}
+.wf .nav{border-top:2px solid #777}
+.wf .tag{background:#222;color:#fff}.wf .newbox{outline-color:#222}
+.wf .modal{background:rgba(120,120,120,.5)}
+.wf .login{color:#222}.wf .login .logo{background:#ddd;border:2px solid #777}.wf .login .btn-p{background:#fff}
+.wf .giant .ic{width:44px;height:44px}
+.wf .ic{min-width:22px;min-height:22px}
+.wf .nav button.qr::after{content:"QR";font-size:12px;font-weight:800}
+.wf .link{color:#222 !important}
+.wf .hd .top .ic{min-width:24px;min-height:24px}
+
+body{background:#f4f5f3;color:#1c2420}
+.shots{padding:24px}
+</style></head>
+<body><div class="wrap"><h1>GCB redesign: prototype screens (static code)</h1><p class="sub">The same 7 screens in colour. No scripts. The clickable version is gcb_redesign.html.</p>
+<div class="shots"><figure><div class="phone"><div class="screen">
+    <div class="hd"><div class="top"><span class="av"></span>
+      <div class="who"><small>Welcome,</small><b>Ama Mensah</b><small>Last login: 29-11-2026 09:12</small></div>
+      <i class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg></i><i class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v8M6.5 6.5a8 8 0 1 0 11 0"/></svg></i></div>
+      <div class="rowb"><b>My Accounts</b><u>View Accounts</u></div></div>
+    <div class="body">
+      <div class="card acct">
+        <div class="rowb"><span>GCB Student Current Acc…</span><span>•••• 2048</span></div>
+        <button class="bal" data-act="eye"><span>GHS XXXX.XX</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg></button>
+        <div class="two"><button class="mini" data-toast="Share Details"><i class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v6h16v-6M12 15V4M8 8l4-4 4 4"/></svg></i>Share Details</button>
+        <button class="mini" data-toast="Last 10 Transactions"><i class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h8"/></svg></i>Last 10 Transactions</button></div>
+      </div>
+      <div class="sw newbox" data-go="simple" style="padding:8px 10px;background:#fff;border-radius:12px;margin-top:12px">
+        <div class="t"><b>Simple Mode <em class="tag">NEW</em></b><small>Larger text, fewer buttons</small></div><span class="knob"></span></div>
+      <h4>Quick Access</h4>
+      <div class="qa">
+        <button data-toast="Transfers"><i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg></i>Transfers</button>
+        <button data-go="payments"><i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z M9 8h6M9 12h6"/></svg></i>Pay Bills</button>
+        <button data-go="payments"><i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></i>Buy Airtime</button>
+        <button data-toast="Mobile Money"><i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M3 7V6a2 2 0 0 1 2-2h12"/><circle cx="16" cy="13.5" r="1.2"/></svg></i>Mobile Money</button>
+      </div>
+      <div class="seg"><span class="on">Recent Activities</span><span>GCB Flash</span></div>
+      <div class="tx"><div><b>Airtime top-up</b><small>27 Nov</small></div><div style="text-align:right"><b>GHS 10.00</b><br><span class="ok">Successful</span></div></div><div class="tx"><div><b>ECG Prepaid</b><small>25 Nov</small></div><div style="text-align:right"><b>GHS 50.00</b><br><span class="ok">Successful</span></div></div>
+    </div><nav class="nav"><button class="qr" data-toast="QR scanner"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h3v3h-3zM19 14v6M14 20h3"/></svg></button>
+    <button class="on" data-go="home"><i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></i><span>Home</span></button><button class="" data-go="payments"><i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg></i><span>Payments</span></button><button class="" data-toast="Cards"><i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></i><span>Cards</span></button><button class="" data-toast="Help"><i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5M12 17h.01"/></svg></i><span>Help</span></button><button class="" data-toast="More"><i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></i><span>More</span></button></nav></div></div><figcaption><b>S1 · Home</b>Adds a Simple Mode switch under the account card.</figcaption></figure><figure><div class="phone"><div class="screen"><div class="hd slim"><div class="top"><b style="font-size:18px">Payments <em class="tag">NEW</em></b></div></div>
+    <div class="body">
+      <div class="srch newbox"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input placeholder="Search payments" value="" aria-label="Search payments"></div>
+      <div><div class="g"><div class="grp">Airtime and data</div><button class="lrow" data-toast="Buy Airtime" data-title="buy airtime top up any number"><i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></i><span><b>Buy Airtime</b><small>Top up any number</small></span><span class="chev" style="flex:none"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button><button class="lrow" data-go="data" data-title="buy data bundle pick a bundle for any network"><i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></i><span><b>Buy Data Bundle</b><small>Pick a bundle for any network</small></span><span class="chev" style="flex:none"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button></div><div class="g"><div class="grp">Bills and fees</div><button class="lrow" data-toast="ECG Prepaid" data-title="ecg prepaid top up your prepaid meter"><i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></svg></i><span><b>ECG Prepaid</b><small>Top up your prepaid meter</small></span><span class="chev" style="flex:none"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button><button class="lrow" data-toast="Pay Bills" data-title="pay bills pay your other bills"><i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z M9 8h6M9 12h6"/></svg></i><span><b>Pay Bills</b><small>Pay your other bills</small></span><span class="chev" style="flex:none"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button><button class="lrow" data-toast="Ghana.gov Payments" data-title="ghana.gov payments pay government fees"><i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></svg></i><span><b>Ghana.gov Payments</b><small>Pay government fees</small></span><span class="chev" style="flex:none"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button></div><div class="g"><div class="grp">Cash and cross-border</div><button class="lrow" data-toast="Cardless Withdrawal" data-title="cardless withdrawal get cash at an atm without a card"><i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="1"/><circle cx="12" cy="12" r="2.5"/></svg></i><span><b>Cardless Withdrawal</b><small>Get cash at an ATM without a card</small></span><span class="chev" style="flex:none"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button><button class="lrow" data-toast="PAPSS Payments" data-title="papss payments send money across africa"><i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></i><span><b>PAPSS Payments</b><small>Send money across Africa</small></span><span class="chev" style="flex:none"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button></div></div>
+      <div class="none" hidden>No payment matches “”.</div>
+    </div><nav class="nav"><button class="qr" data-toast="QR scanner"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h3v3h-3zM19 14v6M14 20h3"/></svg></button>
+    <button class="" data-go="home"><i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></i><span>Home</span></button><button class="on" data-go="payments"><i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg></i><span>Payments</span></button><button class="" data-toast="Cards"><i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></i><span>Cards</span></button><button class="" data-toast="Help"><i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5M12 17h.01"/></svg></i><span>Help</span></button><button class="" data-toast="More"><i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></i><span>More</span></button></nav></div></div><figcaption><b>S2 · Payments</b>Three groups and a search box instead of one long list.</figcaption></figure><figure><div class="phone"><div class="screen"><div class="hd slim"><div class="top"><button class="link" data-go="payments" style="display:flex;color:#fff" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><b style="font-size:18px">Buy Data Bundle</b></div></div>
+    <div class="body">
+      <div class="fld"><label>From account</label><select disabled><option>GCB Student Current Account</option></select></div>
+      <div class="fld"><label>Network</label><select><option selected>MTN</option><option >Telecel</option><option >AT</option></select></div>
+      <div class="fld"><label>Mobile number</label><input inputmode="numeric" maxlength="10" value="0241234567"><div class="help">Provider charges may apply.</div></div>
+      <div class="fld"><label>Bundle</label><select><option value="b1" >1 GB · 7 days · GHS 10.00</option><option value="b2" selected>3 GB · 30 days · GHS 20.00</option><option value="b3" >10 GB · 30 days · GHS 50.00</option></select></div>
+    </div>
+    <div class="stick newbox" style="margin:0 6px 6px;border-radius:12px">
+      <div class="sum"><span>You pay <em class="tag">NEW</em></span><span>GHS 20.00</span></div>
+      <button class="btn-p " data-act="submit" >Submit</button>
+      <div class="help" style="text-align:center" hidden>Enter a 10-digit number to continue.</div>
+    </div></div></div><figcaption><b>S3 · Buy Data Bundle</b>Every field is visible. Submit sits below the last field and shows the total.</figcaption></figure><figure><div class="phone"><div class="screen"><div class="hd slim"><b style="font-size:18px">Payment <em class="tag">NEW</em></b></div>
+      <div class="body"><div class="center"><div class="badge warn"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg></div>
+      <h3>We could not confirm this payment</h3>
+      <p>The connection was lost. Check your recent transactions before you try again.</p></div></div>
+      <div class="stick"><button class="btn-p" data-act="retry">Retry</button><button class="btn-s" data-go="home">Check Last 10 Transactions</button></div></div></div><figcaption><b>S4 · Payment not confirmed</b>Clear message, Retry button and a way to check recent transactions.</figcaption></figure><figure><div class="phone"><div class="screen"><div class="hd slim"><b style="font-size:18px">Payment <em class="tag">NEW</em></b></div>
+      <div class="body"><div class="center"><div class="badge"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div><h3>Payment successful</h3><p>Your data bundle is on its way.</p></div>
+      <div class="card rcpt">
+        <div class="tx"><span>Amount</span><b>GHS 20.00</b></div>
+        <div class="tx"><span>To</span><b>0241234567</b></div>
+        <div class="tx"><span>Bundle</span><b>MTN 3 GB</b></div>
+        <div class="tx"><span>Reference</span><b>GCB-48213907</b></div>
+        <div class="tx" style="border:0"><span>Date</span><b>29 Nov 2026</b></div></div></div>
+      <div class="stick"><button class="btn-p" data-act="done">Done</button><button class="btn-s" data-toast="Receipt shared (demo)">Share receipt</button></div></div></div><figcaption><b>S5 · Payment successful</b>Result screen with a short receipt.</figcaption></figure><figure><div class="phone"><div class="screen">
+    <div class="hd slim"><div class="rowb" style="margin:0"><b style="font-size:20px">Simple Mode <em class="tag">NEW</em></b><button class="link" data-go="home" style="color:#fff">Standard view</button></div></div>
+    <div class="body simple">
+      <div class="hello">Hello, Ama</div>
+      <div class="bigbal">Tap “Check balance”</div>
+      <button class="giant newbox" data-act="bal"><i class="ic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M3 7V6a2 2 0 0 1 2-2h12"/><circle cx="16" cy="13.5" r="1.2"/></svg></i>Check balance</button>
+      <button class="giant newbox" data-toast="Send money"><i class="ic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg></i>Send money</button>
+      <button class="giant newbox" data-go="payments"><i class="ic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z M9 8h6M9 12h6"/></svg></i>Pay bills</button>
+      <button class="giant newbox" data-toast="Cash without a card"><i class="ic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="1"/><circle cx="12" cy="12" r="2.5"/></svg></i>Cash without a card</button>
+    </div></div></div><figcaption><b>S6 · Simple Mode</b>Four big buttons, large text and high contrast.</figcaption></figure><figure><div class="phone"><div class="screen">
+    <div class="hd"><div class="top"><span class="av"></span>
+      <div class="who"><small>Welcome,</small><b>Ama Mensah</b><small>Last login: 29-11-2026 09:12</small></div>
+      <i class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg></i><i class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v8M6.5 6.5a8 8 0 1 0 11 0"/></svg></i></div>
+      <div class="rowb"><b>My Accounts</b><u>View Accounts</u></div></div>
+    <div class="body">
+      <div class="card acct">
+        <div class="rowb"><span>GCB Student Current Acc…</span><span>•••• 2048</span></div>
+        <button class="bal" data-act="eye"><span>GHS XXXX.XX</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg></button>
+        <div class="two"><button class="mini" data-toast="Share Details"><i class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v6h16v-6M12 15V4M8 8l4-4 4 4"/></svg></i>Share Details</button>
+        <button class="mini" data-toast="Last 10 Transactions"><i class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h8"/></svg></i>Last 10 Transactions</button></div>
+      </div>
+      <div class="sw newbox" data-go="simple" style="padding:8px 10px;background:#fff;border-radius:12px;margin-top:12px">
+        <div class="t"><b>Simple Mode <em class="tag">NEW</em></b><small>Larger text, fewer buttons</small></div><span class="knob"></span></div>
+      <h4>Quick Access</h4>
+      <div class="qa">
+        <button data-toast="Transfers"><i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg></i>Transfers</button>
+        <button data-go="payments"><i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z M9 8h6M9 12h6"/></svg></i>Pay Bills</button>
+        <button data-go="payments"><i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></i>Buy Airtime</button>
+        <button data-toast="Mobile Money"><i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M3 7V6a2 2 0 0 1 2-2h12"/><circle cx="16" cy="13.5" r="1.2"/></svg></i>Mobile Money</button>
+      </div>
+      <div class="seg"><span class="on">Recent Activities</span><span>GCB Flash</span></div>
+      <div class="tx"><div><b>Airtime top-up</b><small>27 Nov</small></div><div style="text-align:right"><b>GHS 10.00</b><br><span class="ok">Successful</span></div></div><div class="tx"><div><b>ECG Prepaid</b><small>25 Nov</small></div><div style="text-align:right"><b>GHS 50.00</b><br><span class="ok">Successful</span></div></div>
+    </div><nav class="nav"><button class="qr" data-toast="QR scanner"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h3v3h-3zM19 14v6M14 20h3"/></svg></button>
+    <button class="on" data-go="home"><i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></i><span>Home</span></button><button class="" data-go="payments"><i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg></i><span>Payments</span></button><button class="" data-toast="Cards"><i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></i><span>Cards</span></button><button class="" data-toast="Help"><i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5M12 17h.01"/></svg></i><span>Help</span></button><button class="" data-toast="More"><i class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></i><span>More</span></button></nav></div><div class="modal"><div class="dlg"><div class="badge warn" style="margin:0 auto"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+  <h3>Still there? <em class="tag">NEW</em></h3><p>For your safety, you will be logged out in <b>15</b> seconds.</p>
+  <button class="btn-p" data-act="stay">Stay logged in</button><button class="btn-s" data-act="logout">Log out now</button></div></div></div><figcaption><b>S7 · Session timeout warning</b>Countdown with “Stay logged in” instead of closing the app.</figcaption></figure></div></div></body></html>

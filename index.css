@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --pg: #f4f5f3;
+    --surface: #ffffff;
+    --ink: #1c2420;
+    --mut: #56625b;
+    --line: #dde2dd;
+    --slate: #485a64;
+    --orange: #c96f0c;
+    --orange-bg: #fdf1e3;
+    --ok: #1f7a45;
+
+    /* Phone design tokens from prototype */
+    --hd: #4a5963;
+    --acc: #e58a1f;
+    --accd: #b86a0e;
+    --gold: #f1c75b;
+    --phone-bg: #f4f4f4;
+    --phone-card: #ffffff;
+    --phone-tx: #1f2a30;
+    --phone-mut: #55636b;
+    --phone-ok: #1f8a4c;
+    --phone-warn: #b7791f;
+    --phone-line: #e3e6e8;
+    --tag: #e58a1f;
+
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--pg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-mono-num {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom scrollbar inside phone viewport */
+.phone-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.phone-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.phone-scroll::-webkit-scrollbar-thumb {
+  background: rgba(74, 89, 99, 0.22);
+  border-radius: 999px;
+}
+
+/* Redesign highlight markers */
+.highlight-changes .newbox {
+  outline: 2px dashed var(--tag);
+  outline-offset: 2px;
+}
+.highlight-changes .newtag {
+  display: inline-flex;
+}
+.newtag {
+  display: none;
+  align-items: center;
+  background: var(--tag);
+  color: #161a1d;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  margin-left: 6px;
+  vertical-align: middle;
+  text-transform: uppercase;
+}
+
+/* Wireframe inspection mode (keeps full interactivity!) */
+.phone-wireframe {
+  --hd: #d4d4d4;
+  --acc: #7a7a7a;
+  --accd: #555555;
+  --gold: #dddddd;
+  --phone-bg: #ffffff;
+  --phone-card: #ffffff;
+  --phone-tx: #1e1e1e;
+  --phone-mut: #555555;
+  --phone-ok: #4a4a4a;
+  --phone-warn: #555555;
+  --phone-line: #8c8c8c;
+  --tag: #222222;
+}
+
+.phone-wireframe .wf-header {
+  background: #d4d4d4 !important;
+  color: #1e1e1e !important;
+  border-bottom: 2px solid #666666 !important;
+}
+.phone-wireframe .wf-header button,
+.phone-wireframe .wf-header span,
+.phone-wireframe .wf-header small,
+.phone-wireframe .wf-header b {
+  color: #1e1e1e !important;
+}
+.phone-wireframe .wf-card {
+  border: 2px solid #666666 !important;
+  box-shadow: none !important;
+  background: #ffffff !important;
+}
+.phone-wireframe .wf-icon-circle {
+  background: #e6e6e6 !important;
+  color: #333333 !important;
+  border: 1.5px solid #777777 !important;
+  border-radius: 6px !important;
+}
+.phone-wireframe .wf-btn-primary {
+  background: #ffffff !important;
+  color: #111111 !important;
+  border: 2px solid #222222 !important;
+}
+.phone-wireframe .wf-btn-primary:disabled {
+  border-style: dashed !important;
+  color: #777777 !important;
+}
+.phone-wireframe .wf-btn-secondary {
+  background: #ffffff !important;
+  color: #222222 !important;
+  border: 2px solid #666666 !important;
+}
+.phone-wireframe .wf-nav {
+  border-top: 2px solid #666666 !important;
+  background: #ffffff !important;
+}
+.phone-wireframe .wf-qr {
+  background: #dcdcdc !important;
+  color: #222222 !important;
+  border: 2px solid #555555 !important;
+}
+.phone-wireframe .newtag {
+  background: #222222 !important;
+  color: #ffffff !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

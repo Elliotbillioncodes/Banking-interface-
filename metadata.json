@@ -1,0 +1,6 @@
+{
+  "name": "GCB Mobile Banking Redesign",
+  "description": "Interactive mobile banking prototype for GCB featuring Standard and Simple Modes, grouped payments search, data bundle checkout, error recovery, and session safety.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
