@@ -23,7 +23,7 @@ const SCREEN_JUMPS: Array<{
   label: string;
   caption: string;
 }> = [
-  { id: 'home', label: 'S1 · Home', caption: 'Account card, balance eye & Quick Access' },
+  { id: 'home', label: 'S1 · Home', caption: 'Account balance, Simple Mode switch & Quick Access' },
   { id: 'payments', label: 'S2 · Payments', caption: 'Search box & 3 grouped categories' },
   { id: 'data', label: 'S3 · Buy Data Bundle', caption: 'Visible fields & sticky total bar' },
   { id: 'error', label: 'S4 · Payment not confirmed', caption: 'Clear error recovery & Retry' },
@@ -49,7 +49,7 @@ export const PrototypeSidebar: React.FC<PrototypeSidebarProps> = ({
   const completedCount = Object.values(tasks).filter(Boolean).length;
 
   const taskItems: Array<{ done: boolean; text: string }> = [
-    { done: tasks.revealedBalance, text: 'Reveal Ama’s balance on Home' },
+    { done: tasks.revealedBalance, text: 'Reveal Truth’s balance on Home' },
     { done: tasks.usedSimpleMode, text: 'Try Simple Mode & check balance' },
     { done: tasks.searchedPayments, text: 'Search inside grouped Payments' },
     { done: tasks.completedPayment, text: 'Complete a payment or data bundle' },
@@ -89,7 +89,7 @@ export const PrototypeSidebar: React.FC<PrototypeSidebarProps> = ({
                 onClick={() => onJumpToScreen(item.id)}
                 className={`w-full text-left px-3.5 py-2.5 rounded-xl border transition cursor-pointer ${
                   active
-                    ? 'border-[var(--slate)] bg-[#eef2f4]'
+                    ? 'border-[var(--slate)] bg-[#EFF6FF]'
                     : 'border-[var(--line)] bg-[var(--surface)] hover:border-[var(--slate)]'
                 }`}
               >
@@ -115,7 +115,7 @@ export const PrototypeSidebar: React.FC<PrototypeSidebarProps> = ({
             type="checkbox"
             checked={highlightChanges}
             onChange={onToggleHighlight}
-            className="mt-0.5 w-4 h-4 accent-[#c96f0c] cursor-pointer"
+            className="mt-0.5 w-4 h-4 accent-[#EC6816] cursor-pointer"
           />
           <div>
             <span className="block text-[13.5px] font-semibold text-[var(--ink)]">
@@ -132,7 +132,7 @@ export const PrototypeSidebar: React.FC<PrototypeSidebarProps> = ({
             type="checkbox"
             checked={wireframeMode}
             onChange={onToggleWireframe}
-            className="mt-0.5 w-4 h-4 accent-[#485a64] cursor-pointer"
+            className="mt-0.5 w-4 h-4 accent-[#22459B] cursor-pointer"
           />
           <div>
             <span className="block text-[13.5px] font-semibold text-[var(--ink)]">
@@ -149,7 +149,7 @@ export const PrototypeSidebar: React.FC<PrototypeSidebarProps> = ({
             type="checkbox"
             checked={simulateNextFailure}
             onChange={onToggleSimulateFailure}
-            className="mt-0.5 w-4 h-4 accent-[#c96f0c] cursor-pointer"
+            className="mt-0.5 w-4 h-4 accent-[#EC6816] cursor-pointer"
           />
           <div>
             <span className="block text-[13.5px] font-semibold text-[var(--ink)]">
@@ -177,7 +177,7 @@ export const PrototypeSidebar: React.FC<PrototypeSidebarProps> = ({
               {item.done ? (
                 <CheckCircle2 className="w-4.5 h-4.5 text-[var(--ok)] shrink-0" />
               ) : (
-                <Circle className="w-4.5 h-4.5 text-[#b5bdb7] shrink-0" />
+                <Circle className="w-4.5 h-4.5 text-[#cbd5e1] shrink-0" />
               )}
               <span className={item.done ? 'text-[var(--ink)] font-medium' : 'text-[var(--mut)]'}>
                 {item.text}

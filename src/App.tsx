@@ -372,7 +372,7 @@ export function App() {
           {/* Mobile-only quick toolbar trigger */}
           <div className="md:hidden w-full flex items-center justify-between px-2 pb-1.5">
             <span className="text-[12.5px] font-bold text-[var(--ink)]">
-              GCB Interactive Prototype
+              Group 12 HCI
             </span>
             <button
               type="button"
@@ -405,7 +405,7 @@ export function App() {
             toastMessage={toastMessage}
             onLogin={() => {
               setScreen('home');
-              showToast('Signed in as Ama Mensah');
+              showToast('Signed in as Truth Myson');
             }}
             onLogout={() => {
               setTimeoutModalOpen(false);

@@ -34,6 +34,7 @@ import {
   TransactionsScreen,
 } from './screens/SecondaryScreens';
 import { SimpleModeScreen } from './screens/SimpleModeScreen';
+import { TransactionAnalysisScreen } from './screens/TransactionAnalysisScreen';
 
 interface PhoneAppProps {
   screen: ScreenId;
@@ -81,7 +82,15 @@ interface PhoneAppProps {
   onToast: (msg: string) => void;
 }
 
-const SHOW_NAV_SCREENS = new Set<ScreenId>(['home', 'payments', 'cards', 'qr', 'help', 'more']);
+const SHOW_NAV_SCREENS = new Set<ScreenId>([
+  'home',
+  'payments',
+  'cards',
+  'qr',
+  'help',
+  'more',
+  'analysis',
+]);
 
 export const PhoneApp: React.FC<PhoneAppProps> = ({
   screen,
@@ -248,16 +257,29 @@ export const PhoneApp: React.FC<PhoneAppProps> = ({
 
         {screen === 'more' && (
           <MoreScreen
-            onTriggerTimeout={onTriggerTimeout}
+            account={activeAccount}
+            transactions={transactions}
             onEnableSimpleMode={onEnableSimpleMode}
+            onTriggerTimeout={onTriggerTimeout}
             onStartFlow={(flow) => onStartFlow(flow, false)}
+            onOpenAnalysis={() => onNavigate('analysis')}
+            onOpenAccounts={() => onNavigate('accounts')}
+            onOpenTransactions={() => onNavigate('transactions')}
             onLogout={onLogout}
             onToast={onToast}
           />
         )}
+
+        {screen === 'analysis' && (
+          <TransactionAnalysisScreen
+            transactions={transactions}
+            onBack={() => onNavigate('more')}
+            onSelectTransaction={(tx) => onSelectTransaction(tx)}
+          />
+        )}
       </div>
 
-      {/* Bottom Tab Navigation + Center Raised GhQR Button */}
+      {/* Bottom Tab Navigation + Raised Center QR */}
       {showNav && (
         <nav
           aria-label="Mobile banking navigation"
@@ -267,11 +289,11 @@ export const PhoneApp: React.FC<PhoneAppProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('qr')}
-            aria-label="QR Pay"
-            className="wf-qr absolute left-1/2 -top-[26px] -ml-[26px] w-[52px] h-[52px] rounded-full flex items-center justify-center cursor-pointer active:scale-95 transition z-10 shadow-md"
+            aria-label="QR scanner"
+            className="wf-qr absolute left-1/2 -top-[26px] -translate-x-1/2 w-[52px] h-[52px] rounded-full flex items-center justify-center cursor-pointer active:scale-95 transition z-10 shadow-md"
             style={{
               backgroundColor: 'var(--hd)',
-              color: 'var(--acc)',
+              color: '#ffffff',
               border: '3px solid var(--phone-bg)',
             }}
           >
@@ -281,8 +303,8 @@ export const PhoneApp: React.FC<PhoneAppProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('home')}
-            className={`flex flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] cursor-pointer ${
-              screen === 'home' ? 'font-bold text-[#111111]' : 'text-[#8a949a] hover:text-[#333]'
+            className={`flex flex-col items-center justify-center gap-0.5 py-0.5 text-[11px] cursor-pointer transition ${
+              screen === 'home' ? 'font-bold text-[var(--hd)]' : 'text-[#8a949a] hover:text-[#333]'
             }`}
           >
             <Home className="w-5 h-5" />
@@ -292,10 +314,8 @@ export const PhoneApp: React.FC<PhoneAppProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('payments')}
-            className={`flex flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] cursor-pointer ${
-              screen === 'payments'
-                ? 'font-bold text-[#111111]'
-                : 'text-[#8a949a] hover:text-[#333]'
+            className={`flex flex-col items-center justify-center gap-0.5 py-0.5 text-[11px] cursor-pointer transition ${
+              screen === 'payments' ? 'font-bold text-[var(--hd)]' : 'text-[#8a949a] hover:text-[#333]'
             }`}
           >
             <ArrowLeftRight className="w-5 h-5" />
@@ -305,19 +325,19 @@ export const PhoneApp: React.FC<PhoneAppProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('cards')}
-            className={`flex flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] cursor-pointer ${
-              screen === 'cards' ? 'font-bold text-[#111111]' : 'text-[#8a949a] hover:text-[#333]'
+            className={`flex flex-col items-center justify-center gap-0.5 py-0.5 text-[11px] cursor-pointer transition pt-5 ${
+              screen === 'cards' ? 'font-bold text-[var(--hd)]' : 'text-[#8a949a] hover:text-[#333]'
             }`}
           >
-            <CreditCard className="w-5 h-5" />
+            <CreditCard className="w-4.5 h-4.5" />
             <span>Cards</span>
           </button>
 
           <button
             type="button"
             onClick={() => onNavigate('help')}
-            className={`flex flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] cursor-pointer ${
-              screen === 'help' ? 'font-bold text-[#111111]' : 'text-[#8a949a] hover:text-[#333]'
+            className={`flex flex-col items-center justify-center gap-0.5 py-0.5 text-[11px] cursor-pointer transition ${
+              screen === 'help' ? 'font-bold text-[var(--hd)]' : 'text-[#8a949a] hover:text-[#333]'
             }`}
           >
             <HelpCircle className="w-5 h-5" />
@@ -327,8 +347,10 @@ export const PhoneApp: React.FC<PhoneAppProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('more')}
-            className={`flex flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] cursor-pointer ${
-              screen === 'more' ? 'font-bold text-[#111111]' : 'text-[#8a949a] hover:text-[#333]'
+            className={`flex flex-col items-center justify-center gap-0.5 py-0.5 text-[11px] cursor-pointer transition ${
+              screen === 'more' || screen === 'analysis'
+                ? 'font-bold text-[var(--hd)]'
+                : 'text-[#8a949a] hover:text-[#333]'
             }`}
           >
             <LayoutGrid className="w-5 h-5" />
@@ -421,7 +443,7 @@ export const PhoneApp: React.FC<PhoneAppProps> = ({
             <div className="mt-3 space-y-2 text-[13px]">
               <div className="flex justify-between">
                 <span className="text-[var(--phone-mut)]">Account Name</span>
-                <b className="text-[var(--phone-tx)]">Ama Mensah</b>
+                <b className="text-[var(--phone-tx)]">Truth Myson</b>
               </div>
               <div className="flex justify-between">
                 <span className="text-[var(--phone-mut)]">Account Number</span>
@@ -537,7 +559,7 @@ export const PhoneApp: React.FC<PhoneAppProps> = ({
             <h3 className="mt-3 text-[18.5px] font-bold text-[var(--phone-tx)] flex items-center justify-center">
               Still there? <em className="newtag not-italic">NEW</em>
             </h3>
-            <p className="mt-1.5 mb-4 text-[13.5px] text-[#3d4a52]">
+            <p className="mt-1.5 mb-4 text-[13.5px] text-[var(--phone-mut)]">
               For your safety, you will be logged out in{' '}
               <b className="font-mono-num text-[var(--phone-tx)]">{timeoutSeconds}</b> seconds.
             </p>
@@ -565,7 +587,7 @@ export const PhoneApp: React.FC<PhoneAppProps> = ({
       {toastMessage && (
         <div
           role="status"
-          className="absolute left-3.5 right-3.5 bottom-[76px] z-50 bg-[#20272b] text-white px-3 py-2 rounded-xl text-[12.5px] font-medium text-center shadow-lg"
+          className="absolute left-3.5 right-3.5 bottom-[76px] z-50 bg-[#111827] text-white px-3 py-2 rounded-xl text-[12.5px] font-medium text-center shadow-lg"
         >
           {toastMessage}
         </div>

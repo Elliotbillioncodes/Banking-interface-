@@ -371,7 +371,7 @@ export const PaymentFlowScreen: React.FC<PaymentFormProps> = ({
                 onChange={(e) => setRecipientName(e.target.value)}
                 className="wf-card w-full text-[14.5px] px-2.5 py-2.5 rounded-xl bg-white text-[var(--phone-tx)] border-[1.5px] border-[#b8c0c5] focus:outline-none focus:border-[var(--hd)]"
               />
-              <div className="text-[12px] text-[#1f7a45] mt-1 font-medium">
+              <div className="text-[12px] text-[var(--phone-ok)] mt-1 font-medium">
                 Verified GCB account · Zero transfer fee
               </div>
             </div>
@@ -539,8 +539,8 @@ export const PaymentFlowScreen: React.FC<PaymentFormProps> = ({
                     onClick={() => setAmountInput(preset)}
                     className={`flex-1 py-1.5 rounded-lg text-[12px] font-bold border cursor-pointer transition ${
                       amountInput === preset
-                        ? 'bg-[#4a5963] text-white border-[#4a5963]'
-                        : 'bg-white text-[var(--phone-tx)] border-[#cfd5d9]'
+                        ? 'bg-[var(--hd)] text-white border-[var(--hd)]'
+                        : 'bg-white text-[var(--phone-tx)] border-[#cbd5e1]'
                     }`}
                   >
                     {preset}
@@ -699,19 +699,19 @@ export const ReceiptScreen: React.FC<ReceiptScreenProps> = ({
       {receipt.token && (
         <div
           className="wf-card mx-3 mb-2.5 p-3 rounded-xl text-center"
-          style={{ backgroundColor: '#fdf1e3', border: '1px solid #e5b87e' }}
+          style={{ backgroundColor: '#FFF3EB', border: '1px solid #FDBA74' }}
         >
-          <div className="text-[11px] font-bold uppercase tracking-wide text-[#8f4e07]">
+          <div className="text-[11px] font-bold uppercase tracking-wide text-[var(--accd)]">
             Generated Code / Token
           </div>
-          <div className="font-mono-num text-[17px] font-bold text-[#1f2a30] mt-1 tracking-wider">
+          <div className="font-mono-num text-[17px] font-bold text-[var(--phone-tx)] mt-1 tracking-wider">
             {receipt.token}
           </div>
           {onCopyToken && (
             <button
               type="button"
               onClick={() => onCopyToken(receipt.token!)}
-              className="mt-1.5 inline-flex items-center gap-1 text-[12px] font-bold text-[#8f4e07] underline cursor-pointer"
+              className="mt-1.5 inline-flex items-center gap-1 text-[12px] font-bold text-[var(--accd)] underline cursor-pointer"
             >
               <Copy className="w-3.5 h-3.5" /> Copy code
             </button>

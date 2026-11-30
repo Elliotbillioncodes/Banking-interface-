@@ -2,29 +2,29 @@
 
 @layer base {
   :root {
-    --pg: #f4f5f3;
-    --surface: #ffffff;
-    --ink: #1c2420;
-    --mut: #56625b;
-    --line: #dde2dd;
-    --slate: #485a64;
-    --orange: #c96f0c;
-    --orange-bg: #fdf1e3;
-    --ok: #1f7a45;
+    --pg: #F3F4F6;
+    --surface: #FFFFFF;
+    --ink: #111827;
+    --mut: #6B7280;
+    --line: #E5E7EB;
+    --slate: #22459B;
+    --orange: #D95B12;
+    --orange-bg: #FFF3EB;
+    --ok: #168F43;
 
-    /* Phone design tokens from prototype */
-    --hd: #4a5963;
-    --acc: #e58a1f;
-    --accd: #b86a0e;
-    --gold: #f1c75b;
-    --phone-bg: #f4f4f4;
-    --phone-card: #ffffff;
-    --phone-tx: #1f2a30;
-    --phone-mut: #55636b;
-    --phone-ok: #1f8a4c;
-    --phone-warn: #b7791f;
-    --phone-line: #e3e6e8;
-    --tag: #e58a1f;
+    /* Phone design tokens matched to attached image palette */
+    --hd: #22459B;
+    --acc: #EC6816;
+    --accd: #C9520B;
+    --gold: #EFF6FF;
+    --phone-bg: #F3F4F6;
+    --phone-card: #FFFFFF;
+    --phone-tx: #111827;
+    --phone-mut: #6B7280;
+    --phone-ok: #168F43;
+    --phone-warn: #EC6816;
+    --phone-line: #E5E7EB;
+    --tag: #EC6816;
 
     font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   }

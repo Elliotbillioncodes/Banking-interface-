@@ -46,7 +46,7 @@ export const SimpleModeScreen: React.FC<SimpleModeScreenProps> = ({
       {/* Large Print Body */}
       <div className="flex-1 overflow-y-auto phone-scroll p-3.5 pb-6">
         <div className="text-[21px] font-extrabold text-[var(--phone-tx)] mt-0.5 mb-2.5">
-          Hello, Ama
+          Hello, Truth
         </div>
 
         <div

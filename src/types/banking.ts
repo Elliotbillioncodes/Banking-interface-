@@ -11,6 +11,7 @@ export type ScreenId =
   | 'qr'
   | 'help'
   | 'more'
+  | 'analysis'
   | 'accounts'
   | 'transactions';
 

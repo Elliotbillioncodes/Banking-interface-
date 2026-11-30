@@ -234,7 +234,7 @@ export const GCB_FLASH_ITEMS = [
 ];
 
 export const INITIAL_CARD: CardDetails = {
-  holderName: 'AMA MENSAH',
+  holderName: 'TRUTH MYSON',
   maskedPan: '4591 •••• •••• 7410',
   expiry: '08/29',
   cvv: '418',

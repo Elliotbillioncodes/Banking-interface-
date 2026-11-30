@@ -74,24 +74,27 @@ export const PaymentsScreen: React.FC<PaymentsScreenProps> = ({
       <div className="flex-1 overflow-y-auto phone-scroll p-3 pb-7">
         {/* Live Search */}
         <div
-          className="wf-card newbox flex items-center gap-2 rounded-xl px-2.5 py-2 mb-1"
-          style={{ backgroundColor: '#ffffff', border: '1.5px solid #b8c0c5' }}
+          className="wf-card newbox flex items-center gap-2 rounded-xl px-2.5 py-2 mb-1.5"
+          style={{
+            backgroundColor: '#ffffff',
+            border: '1.5px solid #cbd5e1',
+          }}
         >
-          <Search className="w-4.5 h-4.5 text-[#55636b] shrink-0" />
+          <Search className="w-4.5 h-4.5 text-[var(--phone-mut)] shrink-0" />
           <input
             type="text"
             value={query}
             onChange={(e) => onQueryChange(e.target.value)}
             placeholder="Search payments"
             aria-label="Search payments"
-            className="w-full bg-transparent text-[14.5px] text-[var(--phone-tx)] placeholder:text-[#7a858b] focus:outline-none"
+            className="w-full bg-transparent text-[15px] text-[var(--phone-tx)] placeholder:text-[#9ca3af] focus:outline-none"
           />
           {query && (
             <button
               type="button"
               onClick={() => onQueryChange('')}
               aria-label="Clear search"
-              className="p-1 rounded-full hover:bg-black/5 text-[#55636b] cursor-pointer"
+              className="p-1 rounded-full hover:bg-black/5 text-[var(--phone-mut)] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -116,7 +119,7 @@ export const PaymentsScreen: React.FC<PaymentsScreenProps> = ({
             if (items.length === 0) return null;
             return (
               <div key={groupName}>
-                <div className="text-[11.5px] font-bold tracking-[0.04em] uppercase text-[#3d4a52] mt-3.5 mb-1.5 px-0.5">
+                <div className="text-[11.5px] font-bold tracking-[0.04em] uppercase text-[var(--phone-mut)] mt-3.5 mb-1.5 px-0.5">
                   {groupName}
                 </div>
                 <div className="space-y-1.5">
@@ -133,7 +136,7 @@ export const PaymentsScreen: React.FC<PaymentsScreenProps> = ({
                     >
                       <span
                         className="wf-icon-circle w-9 h-9 rounded-full flex items-center justify-center shrink-0"
-                        style={{ backgroundColor: 'var(--hd)', color: 'var(--acc)' }}
+                        style={{ backgroundColor: 'var(--hd)', color: '#ffffff' }}
                       >
                         {renderPaymentIcon(item.icon)}
                       </span>
